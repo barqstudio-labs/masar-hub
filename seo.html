@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>صفحة محمية</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#0f172a; --muted:#5b6675; --line:#e3e7ec;
+  --brand:#0f5c6b; --brand-2:#12787f; --accent:#b45309;
+  --ok-bg:#e8f7f1; --ok-ink:#0b6b4f;
+  --pause-bg:#fff5e5; --pause-ink:#9a5b00;
+  --dec-bg:#eaf0ff; --dec-ink:#1f43a8;
+  --done-bg:#eef1f4; --done-ink:#4a5565;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0d1218; --card:#151d26; --ink:#e8eef5; --muted:#9aa8b8; --line:#243141;
+  --brand:#5ec8d4; --brand-2:#7ee0e6; --accent:#f0a44a;
+  --ok-bg:#0e2a22; --ok-ink:#7ee0b8;
+  --pause-bg:#2b2110; --pause-ink:#f0c07a;
+  --dec-bg:#141c33; --dec-ink:#a9bcf7;
+  --done-bg:#1b232d; --done-ink:#a8b4c2;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#0f5c6b,#12787f 60%,#0b4550);color:#fff;box-shadow:0 2px 12px rgba(15,92,107,.25)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding:14px 16px;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;opacity:.85}
+header.top .spacer{flex:1}
+.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.iconbtn:hover{background:rgba(255,255,255,.24)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+.hero h2{margin:0 0 6px;font-size:22px}
+.hero .meta{color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.active{background:var(--ok-bg);color:var(--ok-ink)}
+.pill.paused{background:var(--pause-bg);color:var(--pause-ink)}
+.pill.decision{background:var(--dec-bg);color:var(--dec-ink)}
+.pill.done{background:var(--done-bg);color:var(--done-ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{color:var(--muted);font-size:12.5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+input[type=search],select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
+input[type=search]{flex:1;min-width:200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--line);color:var(--muted);font-size:12px}
+.tab[aria-selected="true"] .n{background:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px}
+.card h3 a{color:var(--ink)}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--muted);font-size:13px}
+.kv dd{margin:0}
+.section{margin:16px 0 26px}
+.section h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.item .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item .date{font-variant-numeric:tabular-nums;color:var(--brand);font-weight:700;font-size:13px}
+.item .kind{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.item .title{font-weight:700;font-size:14.5px}
+.item .desc{color:var(--muted);font-size:13.5px;margin-top:4px}
+.item .link{margin-top:6px;font-size:13px;word-break:break-all}
+.item.alert{border-inline-start:4px solid var(--accent)}
+.empty{color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);color:var(--muted);font-size:12.5px;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:1px 8px;font-size:12px;color:var(--muted);margin:0 0 4px 4px}
+footer.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:26px 16px 40px}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#0f5c6b 55%,#12787f);padding:20px}
+#gate form{background:rgba(255,255,255,.10);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:26px;border-radius:18px;width:min(360px,92vw);text-align:center;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#gate h1{font-size:19px;margin:0 0 4px}
+#gate .hint{color:rgba(255,255,255,.78);font-size:13px;margin:0 0 14px}
+#gate input{width:100%;padding:12px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:16px}
+#gate button{width:100%;margin-top:10px;padding:12px;border-radius:11px;border:0;background:#f0a44a;color:#241400;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#gate .msg{min-height:22px;margin-top:10px;font-size:13.5px;color:#ffd9a8}
+#gate .lock{font-size:26px;margin-bottom:6px}
+.back{font-size:13px;font-weight:700}
+@media (max-width:640px){
+  header.top h1{font-size:16px}
+  .hero h2{font-size:19px}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dt{margin-top:8px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:14px}
+  .stat b{font-size:19px}
+  table{font-size:12.5px}
+  th,td{padding:8px 9px}
+}
+@media print{header.top,.toolbar,.tabs,#gate{display:none}}
+</style>
+
+</head>
+<body>
+
+<div id="gate">
+  <form id="gateform" autocomplete="off">
+    <div class="lock">&#128274;</div>
+    <h1>مهمة مقفولة</h1>
+    <p class="hint">أدخل كلمة السر لعرض تفاصيل المهمة</p>
+    <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="كلمة السر" autofocus>
+    <button type="submit">فتح</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</div>
+<div id="app" hidden></div>
+
+<script>
+const SALT="8/O78Zf6M+C7i6fvhdncsQ==", BLOB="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", MODE="task", IT=600000;
+const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=b=>{const a=new Uint8Array(b);let s="";for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+async function unlock(pw){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d(SALT),iterations:IT,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const buf=d(BLOB);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+</script>
+<script>/* shared client app: decrypt gate + renderer */
+const STATUS = {active:"شغالة", paused:"موقوفة", decision:"مستنية قرار", done:"خلصت"};
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const $ = s => document.querySelector(s);
+const esc = v => String(v==null?"":v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fdate(s){
+  if(!s) return "غير محدد";
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+  if(!m) return String(s);
+  return `${+m[3]} ${MONTHS[+m[2]-1]} ${m[1]}`;
+}
+function pill(st){ return `<span class="pill ${esc(st)}">${esc(STATUS[st]||st)}</span>`; }
+function safeUrl(u){
+  if(!u) return "";
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+function link(u){
+  const s = safeUrl(u);
+  if(!s) return `<span class="tag">الرابط غير محدد</span>`;
+  return `<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a>`;
+}
+
+/* ---------- theme ---------- */
+function initTheme(){
+  let savedTheme = null; try{ savedTheme = localStorage.getItem("mt-theme"); }catch(_){}
+  if(savedTheme) document.documentElement.dataset.theme = savedTheme;
+  const b = document.createElement("button");
+  b.className = "iconbtn"; b.type="button";
+  const paint = () => b.textContent = document.documentElement.dataset.theme === "dark" ? "نهاري" : "ليلي";
+  paint();
+  b.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem("mt-theme", next); }catch(_){} paint();
+  };
+  return b;
+}
+
+/* ---------- header ---------- */
+function header(title, sub, withBack){
+  const h = document.createElement("header");
+  h.className = "top";
+  h.innerHTML = `<div class="wrap">
+    <div>
+      <h1>${esc(title)}</h1>
+      <div class="sub">${esc(sub||"")}</div>
+    </div>
+    <div class="spacer"></div>
+    ${withBack ? '<a class="iconbtn back" href="index.html">&#8592; كل المهام</a>' : ""}
+  </div>`;
+  h.querySelector(".wrap").appendChild(initTheme());
+  return h;
+}
+
+/* ---------- HUB ---------- */
+function renderHub(data){
+  document.title = "كل المهام";
+  const app = $("#app");
+  app.hidden = false;
+  const tasks = data.tasks || [];
+  const allDecisions = [];
+  tasks.forEach(t => (t.decisions||[]).forEach(d => { if((d.status||"open")==="open") allDecisions.push({...d, task:t}); }));
+
+  app.appendChild(header("كل المهام", `${tasks.length} مهمة · ${allDecisions.length} بند مستني قرارك`, false));
+
+  const wrap = document.createElement("div");
+  wrap.className = "wrap";
+  app.appendChild(wrap);
+
+  const counts = {active:0,paused:0,decision:0,done:0};
+  tasks.forEach(t => counts[t.status] = (counts[t.status]||0)+1);
+
+  const stats = document.createElement("div");
+  stats.className = "stats";
+  stats.innerHTML = `
+    <div class="stat"><b>${tasks.length}</b><span>إجمالي المهام</span></div>
+    <div class="stat"><b>${counts.active||0}</b><span>شغالة</span></div>
+    <div class="stat"><b>${counts.paused||0}</b><span>موقوفة</span></div>
+    <div class="stat"><b>${counts.decision||0}</b><span>مستنية قرار</span></div>
+    <div class="stat"><b>${counts.done||0}</b><span>خلصت</span></div>
+    <div class="stat"><b>${allDecisions.length}</b><span>قرارات مفتوحة</span></div>`;
+  wrap.appendChild(stats);
+
+  const types = [...new Set(tasks.map(t=>t.type).filter(Boolean))].sort();
+
+  const bar = document.createElement("div");
+  bar.className = "toolbar";
+  bar.innerHTML = `
+    <input type="search" id="q" placeholder="ابحث في المهام، التسليمات، القرارات، الحسابات…" aria-label="بحث">
+    <select id="ftype" aria-label="النوع"><option value="">كل الأنواع</option>${types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+    <select id="fsort" aria-label="الترتيب">
+      <option value="status">الترتيب: الحالة</option>
+      <option value="updated">الأحدث تحديثًا</option>
+      <option value="name">أبجديًا</option>
+    </select>`;
+  wrap.appendChild(bar);
+
+  const chips = document.createElement("div");
+  chips.className = "chips";
+  const chipDefs = [["","الكل"],["active","شغالة"],["decision","مستنية قرار"],["paused","موقوفة"],["done","خلصت"]];
+  chips.innerHTML = chipDefs.map(([v,l],i)=>`<button class="chip" data-st="${v}" aria-pressed="${i===0}">${l}</button>`).join("");
+  wrap.appendChild(chips);
+
+  const tabs = document.createElement("div");
+  tabs.className = "tabs";
+  tabs.innerHTML = `<button class="tab" data-tab="tasks" aria-selected="true">المهام <span class="n">${tasks.length}</span></button>
+    <button class="tab" data-tab="dec" aria-selected="false">مستني قرارك <span class="n">${allDecisions.length}</span></button>`;
+  wrap.appendChild(tabs);
+
+  const paneTasks = document.createElement("div");
+  paneTasks.className = "grid";
+  const paneDec = document.createElement("div");
+  paneDec.className = "list";
+  paneDec.hidden = true;
+  wrap.appendChild(paneTasks);
+  wrap.appendChild(paneDec);
+
+  let state = {q:"", st:"", type:"", sort:"status", tab:"tasks"};
+
+  function taskText(t){
+    return [t.title,t.subtitle,t.type,t.summary,t.status_note,(t.accounts||[]).map(a=>a.name+" "+(a.email||"")+" "+(a.role||"")).join(" "),
+      (t.deliveries||[]).map(d=>d.title+" "+d.desc+" "+(d.url||"")).join(" "),
+      (t.decisions||[]).map(d=>d.title+" "+(d.detail||"")).join(" "),
+      (t.files||[]).map(f=>f.label+" "+(f.path||"")).join(" ")].join(" ").toLowerCase();
+  }
+  const statusOrder = {decision:0,active:1,paused:2,done:3};
+
+  function paintTasks(){
+    const q = state.q.toLowerCase().trim();
+    let list = tasks.filter(t =>
+      (!state.st || t.status===state.st) &&
+      (!state.type || t.type===state.type) &&
+      (!q || taskText(t).includes(q)));
+    if(state.sort==="status") list.sort((a,b)=>(statusOrder[a.status]??9)-(statusOrder[b.status]??9)||a.title.localeCompare(b.title,"ar"));
+    else if(state.sort==="updated") list.sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")));
+    else list.sort((a,b)=>a.title.localeCompare(b.title,"ar"));
+
+    paneTasks.innerHTML = list.length ? list.map(t=>{
+      const openDec = (t.decisions||[]).filter(d=>(d.status||"open")==="open").length;
+      return `<article class="card">
+        <div class="row">${pill(t.status)} <span class="tag">${esc(t.type||"غير محدد")}</span></div>
+        <h3><a href="${esc(t.id)}.html">${esc(t.title)}</a></h3>
+        <p>${esc(t.summary||"")}</p>
+        <div class="foot">
+          <span>${(t.deliveries||[]).length} تسليم${openDec?` · ${openDec} قرار`:""}</span>
+          <a href="${esc(t.id)}.html">افتح الصفحة &#8592;</a>
+        </div>
+      </article>`;
+    }).join("") : `<div class="empty">مفيش نتائج مطابقة للبحث.</div>`;
+  }
+
+  function paintDec(){
+    const q = state.q.toLowerCase().trim();
+    const list = allDecisions.filter(d=>!q || (d.title+" "+(d.detail||"")+" "+d.task.title).toLowerCase().includes(q));
+    paneDec.innerHTML = list.length ? list.map(d=>`
+      <div class="item alert">
+        <div class="top"><span class="date">${esc(fdate(d.since))}</span><span class="kind">${esc(d.task.title)}</span></div>
+        <div class="title">${esc(d.title)}</div>
+        <div class="desc">${esc(d.detail||"")}</div>
+        ${(d.options&&d.options.length)?`<div class="desc">الاختيارات: ${d.options.map(o=>`<span class="tag">${esc(o)}</span>`).join(" ")}</div>`:""}
+        <div class="link"><a href="${esc(d.task.id)}.html#decisions">افتح في صفحة المهمة &#8592;</a></div>
+      </div>`).join("") : `<div class="empty">مفيش بنود مستنية قرار.</div>`;
+  }
+
+  function repaint(){ paintTasks(); paintDec(); }
+
+  bar.querySelector("#q").addEventListener("input", e => { state.q = e.target.value; repaint(); });
+  bar.querySelector("#ftype").addEventListener("change", e => { state.type = e.target.value; repaint(); });
+  bar.querySelector("#fsort").addEventListener("change", e => { state.sort = e.target.value; paintTasks(); });
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    state.st = b.dataset.st;
+    chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(c===b)));
+    paintTasks();
+  });
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if(!b) return;
+    state.tab = b.dataset.tab;
+    tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t===b)));
+    paneTasks.hidden = state.tab!=="tasks"; paneDec.hidden = state.tab!=="dec";
+  });
+  if(location.hash === "#decisions") tabs.querySelector('[data-tab="dec"]').click();
+  repaint();
+  const f = document.createElement("footer"); f.className="foot";
+  f.innerHTML = `آخر تحديث للبيانات: ${esc(fdate(data.updated))} · الصفحات مقفولة بكلمة سر، والمحتوى مشفّر داخل الملف.`;
+  wrap.appendChild(f);
+}
+
+/* ---------- TASK PAGE ---------- */
+function renderTask(t){
+  document.title = t.title;
+  const app = $("#app");
+  app.hidden = false;
+  app.appendChild(header(t.title, t.subtitle || "", true));
+  const wrap = document.createElement("div");
+  wrap.className = "wrap";
+  app.appendChild(wrap);
+
+  const hero = document.createElement("section");
+  hero.className = "hero";
+  hero.innerHTML = `
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+      ${pill(t.status)} <span class="tag">${esc(t.type||"غير محدد")}</span>
+      ${t.status_note?`<span style="color:var(--muted);font-size:13px">${esc(t.status_note)}</span>`:""}
+    </div>
+    <h2>${esc(t.title)}</h2>
+    <div class="meta">${esc(t.summary||"")}</div>
+    ${t.request&&t.request.text?`<dl class="kv" style="margin-top:14px">
+      <dt>الطلب الأصلي</dt><dd>${esc(t.request.text)}</dd>
+      <dt>تاريخ الطلب</dt><dd>${esc(fdate(t.request.date))}</dd>
+      ${t.request.source?`<dt>المرجع</dt><dd><span class="tag">${esc(t.request.source)}</span></dd>`:""}
+    </dl>`:""}`;
+  wrap.appendChild(hero);
+
+  const counts = {
+    deliveries:(t.deliveries||[]).length,
+    decisions:(t.decisions||[]).length,
+    accounts:(t.accounts||[]).length,
+    files:(t.files||[]).length
+  };
+  const tabs = document.createElement("div");
+  tabs.className = "tabs";
+  const tabDefs = [["overview","نظرة عامة",""],["deliveries","التسليمات",counts.deliveries],
+                   ["decisions","مستني قرارك",counts.decisions],["accounts","الحسابات",counts.accounts],["files","الملفات",counts.files]];
+  tabs.innerHTML = tabDefs.map(([k,l,n],i)=>`<button class="tab" data-tab="${k}" aria-selected="${i===0}">${l}${n!==""?` <span class="n">${n}</span>`:""}</button>`).join("");
+  wrap.appendChild(tabs);
+
+  const bar = document.createElement("div");
+  bar.className = "toolbar";
+  bar.innerHTML = `<input type="search" id="tq" placeholder="ابحث في التسليمات والقرارات والملفات…" aria-label="بحث داخل المهمة">
+    <select id="tkind" aria-label="نوع التسليم"><option value="">كل الأنواع</option></select>`;
+  wrap.appendChild(bar);
+
+  const panes = {};
+  ["overview","deliveries","decisions","accounts","files"].forEach(k=>{
+    const d = document.createElement("div"); d.className="section"; d.dataset.pane=k; d.hidden = k!=="overview";
+    wrap.appendChild(d); panes[k]=d;
+  });
+
+  const kinds = [...new Set((t.deliveries||[]).map(d=>d.type).filter(Boolean))];
+  const ksel = bar.querySelector("#tkind");
+  kinds.forEach(k=>{ const o=document.createElement("option"); o.value=k; o.textContent=k; ksel.appendChild(o); });
+
+  function paintOverview(){
+    const open = (t.decisions||[]).filter(d=>(d.status||"open")==="open");
+    panes.overview.innerHTML = `
+      ${open.length?`<h3>&#9888; مستني قرارك (${open.length})</h3><div class="list">${open.map(d=>`
+        <div class="item alert"><div class="top"><span class="date">${esc(fdate(d.since))}</span></div>
+        <div class="title">${esc(d.title)}</div><div class="desc">${esc(d.detail||"")}</div>
+        ${(d.options&&d.options.length)?`<div class="desc">${d.options.map(o=>`<span class="tag">${esc(o)}</span>`).join(" ")}</div>`:""}</div>`).join("")}</div>`:""}
+      ${(t.notes&&t.notes.length)?`<h3>ملاحظات وحالة</h3><div class="list">${t.notes.map(n=>`<div class="item"><div class="desc">${esc(n)}</div></div>`).join("")}</div>`:""}
+      <h3>آخر التسليمات</h3><div class="list">${(t.deliveries||[]).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,4).map(deliveryItem).join("") || '<div class="empty">مفيش تسليمات مسجلة.</div>'}</div>`;
+  }
+  function deliveryItem(d){
+    return `<div class="item"><div class="top">
+      <span class="date">${esc(fdate(d.date))}</span>
+      <span class="kind">${esc(d.type||"تسليم")}</span>
+      <span class="title">${esc(d.title||"")}</span></div>
+      ${d.desc?`<div class="desc">${esc(d.desc)}</div>`:""}
+      ${d.url?`<div class="link">${link(d.url)}</div>`:""}</div>`;
+  }
+  function paintDeliveries(){
+    const q = state.q.toLowerCase().trim();
+    const kind = state.kind;
+    let list = (t.deliveries||[]).filter(d =>
+      (!kind || d.type===kind) &&
+      (!q || ((d.title||"")+" "+(d.desc||"")+" "+(d.url||"")).toLowerCase().includes(q)));
+    list.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+    panes.deliveries.innerHTML = list.length
+      ? `<h3>كل التسليمات (${list.length})</h3><div class="list">${list.map(deliveryItem).join("")}</div>`
+      : `<div class="empty">مفيش تسليمات مطابقة.</div>`;
+  }
+  function paintDecisions(){
+    const list = (t.decisions||[]);
+    panes.decisions.innerHTML = list.length ? `<h3>البنود الواقفة على قرارك (${list.length})</h3><div class="list">${list.map(d=>`
+      <div class="item ${(d.status||"open")==="open"?"alert":""}">
+        <div class="top"><span class="date">${esc(fdate(d.since))}</span>
+        <span class="kind">${(d.status||"open")==="open"?"مفتوح":"مقفول"}</span></div>
+        <div class="title">${esc(d.title)}</div>
+        <div class="desc">${esc(d.detail||"")}</div>
+        ${(d.options&&d.options.length)?`<div class="desc">${d.options.map(o=>`<span class="tag">${esc(o)}</span>`).join(" ")}</div>`:""}
+        ${d.resolution?`<div class="desc">القرار: ${esc(d.resolution)}</div>`:""}
+      </div>`).join("")}</div>` : `<div class="empty">مفيش بنود مستنية قرار في المهمة دي.</div>`;
+  }
+  function paintAccounts(){
+    const list = t.accounts||[];
+    panes.accounts.innerHTML = list.length ? `<h3>الحسابات المستخدمة والمربوطة</h3>
+      <table><thead><tr><th>الحساب</th><th>الإيميل</th><th>الدور في المهمة</th></tr></thead><tbody>
+      ${list.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.email||"غير محدد")}</td><td>${esc(a.role||"")}</td></tr>`).join("")}
+      </tbody></table>` : `<div class="empty">مفيش حسابات مسجلة.</div>`;
+  }
+  function paintFiles(){
+    const list = t.files||[];
+    panes.files.innerHTML = list.length ? `<h3>مكان كل ملف</h3>
+      <table><thead><tr><th>الخزنة</th><th>الملف</th><th>المسار أو الرابط</th></tr></thead><tbody>
+      ${list.map(f=>`<tr><td>${esc(f.place)}</td><td>${esc(f.label)}</td><td>${safeUrl(f.url)?link(f.url):esc(f.path||"غير محدد")}</td></tr>`).join("")}
+      </tbody></table>` : `<div class="empty">مفيش ملفات مسجلة.</div>`;
+  }
+
+  let state = {q:"", kind:""};
+  bar.querySelector("#tq").addEventListener("input", e=>{ state.q=e.target.value; paintDeliveries(); });
+  ksel.addEventListener("change", e=>{ state.kind=e.target.value; paintDeliveries(); });
+
+  tabs.addEventListener("click", e=>{
+    const b = e.target.closest(".tab"); if(!b) return;
+    tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
+    Object.entries(panes).forEach(([k,el])=> el.hidden = k!==b.dataset.tab);
+    bar.hidden = !(b.dataset.tab==="deliveries");
+  });
+  bar.hidden = true;
+  const wanted = location.hash.replace("#","");
+  if(panes[wanted]) tabs.querySelector(`[data-tab="${wanted}"]`).click();
+
+  paintOverview(); paintDeliveries(); paintDecisions(); paintAccounts(); paintFiles();
+
+  const f = document.createElement("footer"); f.className="foot";
+  f.innerHTML = `آخر تحديث: ${esc(fdate(t.updated))}${(t.todos&&t.todos.length)?` · مرتبط بـ ${t.todos.length} تودو`:""}`;
+  wrap.appendChild(f);
+}
+
+/* ---------- boot ---------- */
+(function(){
+  const form = $("#gateform");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("#msg");
+    const pw = $("#pw").value;
+    msg.textContent = "جاري الفتح…";
+    try{
+      const data = await unlock(pw);
+      $("#gate").remove();
+      try{ sessionStorage.setItem("mt-pw", pw); }catch(_){}
+      (MODE==="hub" ? renderHub : renderTask)(data);
+    }catch(err){
+      msg.textContent = "كلمة السر غير صحيحة";
+      $("#pw").value = "";
+    }
+  });
+  let saved = null;
+  try{ saved = sessionStorage.getItem("mt-pw"); }catch(_){}
+  if(saved){
+    unlock(saved).then(data=>{ $("#gate").remove(); (MODE==="hub"?renderHub:renderTask)(data); }).catch(()=>{});
+  }
+})();
+</script>
+</body></html>
