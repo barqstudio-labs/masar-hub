@@ -4,141 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أدوات ومواقع أحمد عاشور</title>
-<meta name="description" content="كل الأدوات والمواقع المنشورة في صفحة واحدة: أدوات تعمل بدون إنترنت، مواقع محتوى، كتب واقتناص، وسجلات.">
+<meta name="description" content="كل الأدوات والمواقع المنشورة في صفحة واحدة: أدوات تعمل بدون إنترنت، محتوى وأخبار، وكتب واقتناص.">
 <base href="https://nxeg.github.io/">
 <style>
-/* nxeg.github.io — index page style
-   Target: the existing markup (main > h1, p, h2, ul, li, a). No HTML change required.
-   Optional hooks: <a><span class="n">name</span><span class="d">desc</span></a>
-   — if the office splits the name and description, .n/.d take over automatically.
-   No images, no web fonts, no JS. */
 
 :root{
-  --bg:#0C120F;
-  --card:#161F1A;
-  --card-hi:#1C2820;
-  --line:#33443A;
-  --ink:#EEF3EF;
-  --muted:#9FB0A7;
-  --accent:#4FD08A;
-  --radius:12px;
-  --pad:16px;
+  --bg:#f7f4ee;--surface:#ffffff;--ink:#292118;--ink-2:#6b6256;--line:#e3dcd0;
+  --brand:#23367b;--brand-ink:#ffffff;--r-card:12px;--pad:16px;--header-h:52px;
+  --disabled-bg:#e7e0d4;--disabled-ink:#5f574c;color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#14161c;--surface:#1c1f27;--ink:#eef0f4;--ink-2:#a7adba;--line:#2b303b;
+  --brand:#8fa2e8;--brand-ink:#10131a;--disabled-bg:#262a33;--disabled-ink:#a7adba;color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;
-  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-main{max-width:1180px;margin:0 auto;padding:28px var(--pad) 56px}
-main > h1{margin:0 0 6px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
-main > p{margin:0 0 30px;max-width:56ch;color:var(--muted);font-size:14px;line-height:1.7}
-main > h2{display:flex;align-items:center;gap:10px;margin:32px 0 12px;
-  font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accent)}
-main > h2::after{content:"";flex:1;height:1px;background:var(--line);opacity:.7}
-main > h2:first-of-type{margin-top:8px}
-main > ul{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:0;list-style:none}
-main > ul > li{margin:0;padding:0;min-width:0}
-main > ul > li > a{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;
-  border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);
-  text-decoration:none;font-size:14.5px;font-weight:600;line-height:1.45;
-  transition:background .15s ease,border-color .15s ease,transform .15s ease;
-  -webkit-tap-highlight-color:transparent}
-main > ul > li > a:hover{background:var(--card-hi);border-color:var(--accent)}
-main > ul > li > a:active{transform:scale(.995)}
-main > ul > li > a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
-main > ul > li > a .n{display:block;font-size:15px;font-weight:700;color:var(--ink)}
-main > ul > li > a .d{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
-main > ul > li > a:has(.n){display:grid;grid-template-columns:36px 1fr;align-items:center;column-gap:12px;row-gap:0}
-main > ul > li > a:has(.n)::before{grid-row:1 / span 2}
-main > ul > li > a:has(.n) .n{grid-column:2;grid-row:1;align-self:end}
-main > ul > li > a:has(.n) .d{grid-column:2;grid-row:2;align-self:start}
-main > ul > li > a::before{content:"";flex:0 0 36px;width:36px;height:36px;border-radius:10px;
-  background:var(--card-hi) center/22px 22px no-repeat;border:1px solid var(--line);
-  font-size:15px;font-weight:700;color:var(--accent);
-  display:flex;align-items:center;justify-content:center;line-height:1}
-main > ul > li > a[href="/miftah/"]::before{content:"";--icon:url("https://nxeg.github.io/miftah/icon.svg")}
-main > ul > li > a[href="/moadalat/"]::before{content:"";--icon:url("https://nxeg.github.io/moadalat/icon.svg")}
-main > ul > li > a[href="/jalsa/"]::before{content:"";--icon:url("https://nxeg.github.io/jalsa/icon.svg")}
-main > ul > li > a[href="/munaqqi/"]::before{content:"";--icon:url("https://nxeg.github.io/munaqqi/icon.svg")}
-main > ul > li > a[href="/murattib/"]::before{content:"";--icon:url("https://nxeg.github.io/murattib/icon.svg")}
-main > ul > li > a[href="/nawba/"]::before{content:"";--icon:url("https://nxeg.github.io/nawba/icon.svg")}
-main > ul > li > a[href="/taqee/"]::before{content:"";--icon:url("https://nxeg.github.io/taqee/icon.svg")}
-main > ul > li > a[href="/midad/"]::before{content:"";--icon:url("https://nxeg.github.io/midad/icon.svg")}
-main > ul > li > a[href="/biksel/"]::before{content:"";--icon:url("https://nxeg.github.io/biksel/icon.svg")}
-main > ul > li > a[href="/riy/"]::before{content:"";--icon:url("https://nxeg.github.io/riy/icon.svg")}
-main > ul > li > a[href="/sijil/"]::before{content:"";--icon:url("https://nxeg.github.io/sijil/icon.svg")}
-main > ul > li > a[href="/taebia/"]::before{content:"";--icon:url("https://nxeg.github.io/taebia/icon.svg")}
-main > ul > li > a[href="/mutajaddid/"]::before{content:"";--icon:url("https://nxeg.github.io/mutajaddid/icon.svg")}
-main > ul > li > a[href="/bitaqa/"]::before{content:"";--icon:url("https://nxeg.github.io/bitaqa/icon.svg")}
-main > ul > li > a[href="/yawmiya/"]::before{content:"";--icon:url("https://nxeg.github.io/yawmiya/icon.svg")}
-main > ul > li > a[href="/miftah/"]::before,
-main > ul > li > a[href="/moadalat/"]::before,
-main > ul > li > a[href="/jalsa/"]::before,
-main > ul > li > a[href="/munaqqi/"]::before,
-main > ul > li > a[href="/murattib/"]::before,
-main > ul > li > a[href="/nawba/"]::before,
-main > ul > li > a[href="/taqee/"]::before,
-main > ul > li > a[href="/midad/"]::before,
-main > ul > li > a[href="/biksel/"]::before,
-main > ul > li > a[href="/riy/"]::before,
-main > ul > li > a[href="/sijil/"]::before,
-main > ul > li > a[href="/taebia/"]::before,
-main > ul > li > a[href="/mutajaddid/"]::before,
-main > ul > li > a[href="/bitaqa/"]::before,
-main > ul > li > a[href="/yawmiya/"]::before{
-  background-image:var(--icon);background-size:24px 24px;background-repeat:no-repeat;background-position:center}
-main > ul > li > a[href="/qannas-aljadeed/"]::before{content:"ق"}
-main > ul > li > a[href="/jobs-daily/"]::before{content:"و"}
-main > ul > li > a[href="/landing-pages/"]::before{content:"ص"}
-main > ul > li > a[href="/asafractions/"]::before{content:"A";font-size:14px}
-main > ul > li > a[href="/video-downloader/"]::before{content:"ف"}
-main > ul > li > a[href="/qarenly/"]::before{content:"ن"}
-main > ul > li > a[href="/yes999-coupons/"]::before{content:"Y";font-size:14px}
-main > ul > li > a[href="/tafshan/"]::before{content:"ن"}
-main > ul > li > a[href="/qannas-books/"]::before{content:"ك"}
-main > ul > li > a[href="/qannas-dropservice/"]::before{content:"د"}
-main > ul > li > a[href="/kanz-express/"]::before{content:"ك"}
-main > ul > li > a[href="/carrefour-basket-d4m7/"]::before{content:"س"}
-main > ul > li > a[href="/monthly-food-basket/"]::before{content:"س"}
-main > ul > li > a[href="/animal-signals/"]::before{content:"ح"}
-main > ul > li > a[href="/yt-channel-plan-k7q4x/"]::before{content:"خ"}
-@media (min-width:560px){
-  main{padding:36px 20px 64px}
-  main > ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  main > h1{font-size:30px}
-}
-@media (min-width:900px){
-  main > ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  main > ul > li > a{min-height:72px}
-}
-@media (min-width:1200px){
-  main > ul{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media (prefers-reduced-motion:reduce){main > ul > li > a{transition:none}}
-@media (prefers-contrast:more){:root{--line:#5A7166;--muted:#C6D2CC}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.6}
+.k-top{position:sticky;top:0;z-index:10;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:32px;height:32px;border-radius:9px;color:var(--brand);flex:none}
+.brand b{font-size:17px;font-weight:600}
+.k-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+main{max-width:820px;margin:0 auto;padding:12px 16px 40px}
+.sub{display:block;margin:0 2px 12px;font-size:12px;color:var(--ink-2)}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.search input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.count{margin:0 2px 10px;font-size:12px;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.app{display:flex;align-items:center;gap:12px;padding:var(--pad);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(41,33,24,.06)}
+.app:hover,.app:focus-visible{border-color:var(--brand);outline:none}
+.ico{width:40px;height:40px;border-radius:10px;flex:none;background:var(--bg);object-fit:contain}
+.meta{display:flex;flex-direction:column;min-width:0}
+.meta b{font-size:17px;font-weight:600}
+.meta .d{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:13px;text-align:center}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2);text-align:center}
+footer a{color:var(--ink-2)}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
 
-/* أُضيف: شهادة ليس لها icon.svg */
-main > ul > li > a[href="/shahada/"]::before{content:"ش"}
-/* أُضيف: ستايل لينك صفحة تطبيقات برق ستوديو داخل الفقرة */
-main > p a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700;display:inline-block;min-height:44px;line-height:44px;padding:0 2px}
-main > p a:hover{color:var(--ink)}
+
+/* === a11y pass 2026-12-26 v2: touch targets, focus ring, reduced motion === */
+footer a, footer button, footer summary,
+.footer a, .site-footer a, .app-footer a, .foot a, .credits a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+}
+button, [role="button"], select, summary,
+input[type="button"], input[type="submit"], input[type="reset"] {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
+  min-height: 44px !important;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: 24px !important;
+  height: 24px !important;
+}
+label:has(input[type="checkbox"]), label:has(input[type="radio"]) {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .5rem;
+}
+input[type="range"] { height: 44px !important; }
+:focus-visible {
+  outline: 3px solid currentColor !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ===== nxeg port: additions on top of the barq hub stylesheet =====
+   Everything above this line is barq's own CSS, unchanged. */
+
+/* the barq hub is missing this: .app{display:flex} beats the UA rule for [hidden],
+   so filtered cards stay drawn (measured: 27 of 28 hidden but painted, grid 2521px). */
+.app[hidden]{display:none}
+
+/* monogram tile for the 14 nxeg sites that ship no icon.svg */
+.ico.mono{display:grid;place-items:center;font-weight:700;font-size:16px;
+  color:var(--brand);border:1px solid var(--line)}
+
+/* footer cross-link to the other door */
+footer .cross{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2)}
 
 </style>
 </head>
 <body>
+<header class="k-top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 21 L16 11 L22 21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>أحمد عاشور</b></div>
+  <button class="k-icon" id="themeBtn" type="button" aria-pressed="false" aria-label="تبديل الوضع الليلي">&#9681;</button>
+</header>
 <main>
-<h1>أدوات ومواقع أحمد عاشور</h1>
 
-<p style="color:#8a5300;background:#fff5e5;border:1px solid #f0d3a0;border-radius:12px;padding:10px 14px;max-width:none">معاينة لصفحة nxeg.github.io الجديدة: ستايل المصمم + ٣٥ لينك + لينك تطبيقات برق ستوديو. الصفحة النهائية تتنشر على ريبو NxEG/nxeg.github.io مع index.css.</p>
-<p>كل حاجة منشورة هنا في مكان واحد: أدوات بتشتغل على جهازك بدون إنترنت، مواقع محتوى بتتحدث يوميًا، فهارس كتب واقتناص، وسجلات بتتفتح بكلمة سر. وفيه كمان <a href="https://barqstudio-labs.github.io/">تطبيقات برق ستوديو &#8592;</a> — ٢٨ تطبيق تاني بنفس الفكرة.</p>
-<h2>الأدوات</h2>
-<ul><li><a href="/asafractions/"><span class="n">As A Fraction</span><span class="d">Convert any decimal to a fraction and see the steps</span></a></li><li><a href="/tafshan/"><span class="n">أوضة نجّي</span><span class="d">مكافح ملل: عجلة تختار لك نشاط حسب وقت اليوم</span></a></li><li><a href="/biksel/"><span class="n">بكسل</span><span class="d">بكسل: محرر بكسل آرت عربي — ارسم إطار بإطار، طبقات، بالِت ألوان، وتصدير GIF وPNG</span></a></li><li><a href="/bitaqa/"><span class="n">بِطاقة</span><span class="d">بطاقات مراجعة بجدول متباعد: ضيف بطاقة، راجع المستحق النهاردة، وقول صعبة أو كويسة أو سهلة</span></a></li><li><a href="/taqee/"><span class="n">توقيع</span><span class="d">وقّع بإصبعك على الموبايل ونزّل التوقيع صورة PNG بخلفية بيضا أو شفافة، أو اطبعه</span></a></li><li><a href="/taebia/"><span class="n">تَعبِئة</span><span class="d">سجّل تعبئات الوقود: عدّاد الكيلومترات واللترات والسعر، ويحسب لك تقدير الاستهلاك لتر/١٠٠ كم وإجمالي المصروف والصيانة الجا</span></a></li><li><a href="/jalsa/"><span class="n">جَلسة</span><span class="d">مؤقّت تركيز بجلسات وراحة: عدّ جلسات اليوم، سلسلة الأيام، وسجل أسبوعي</span></a></li><li><a href="/riy/"><span class="n">رِيّ</span><span class="d">سجّل أكواب الماء اللي بتشربها كل يوم، وشوف هدفك وسلسلة أيامك وآخر ٧ أيام</span></a></li><li><a href="/sijil/"><span class="n">سِجِل</span><span class="d">سجل ضغط الدم والنبض يوميًا على جهازك: بلا حساب، بلا إعلانات، يعمل بدون إنترنت، وتصدير CSV وطباعة تقرير للطبيب.</span></a></li><li><a href="/shahada/"><span class="n">شهادة</span><span class="d">شهادات تقدير جاهزة للطباعة، بدون حساب</span></a></li><li><a href="/qarenly/"><span class="n">قارنلي</span><span class="d">مقارنة أسعار الموبايلات في مصر من ثلاثة متاجر، بأسعار حقيقية وتاريخ قراءة لكل سعر</span></a></li><li><a href="/mutajaddid/"><span class="n">مُتجدِّد</span><span class="d">سجّل اشتراكاتك واعرف تكلفتها الشهرية والسنوية، وإمتى بيتجدد كل واحد</span></a></li><li><a href="/video-downloader/"><span class="n">مُحمِّل الفيديو</span><span class="d">تحميل فيديو من أي رابط بجودة تختارها</span></a></li><li><a href="/murattib/"><span class="n">مُرتِّب</span><span class="d">اكتب مهامك كل واحدة في سطر، وحطّ التاريخ اللي جنبها، والتطبيق يرتّبها على متأخر والنهاردة وبكرة والأسبوع، ويقولك ليه كل </span></a></li><li><a href="/moadalat/"><span class="n">مُعادَلات</span><span class="d">مُعادَلات: ولّد ورقة مسائل حساب جاهزة للطباعة مع ورقة إجابات، للبيت أو الفصل</span></a></li><li><a href="/munaqqi/"><span class="n">مُنقّي النص</span><span class="d">أداة عربية لتنظيف النص: إزالة التطويل، ضغط المسافات، تصحيح المسافات قبل علامات الترقيم، وتحويل الأرقام الهندية إلى لاتين</span></a></li><li><a href="/midad/"><span class="n">مِداد</span><span class="d">اكتب ماركداون بالعربي وشوف المعاينة على طول، واحفظ ملف .md على جهازك</span></a></li><li><a href="/miftah/"><span class="n">مِفتاح</span><span class="d">مِفتاح: ولّد كلمات مرور عشوائية آمنة على جهازك، بلا إنترنت وبلا تخزين، وشوف قوتها بالبت.</span></a></li><li><a href="/nawba/"><span class="n">نَوبَة</span><span class="d">ولّد جدول مناوبات عادل بين فريقك في ثانية: اختار الأفراد والورديات والأيام، واطبعه أو نزّله</span></a></li><li><a href="/yawmiya/"><span class="n">يَومِيّة</span><span class="d">سجّل أيام عمل فريقك والسلف والمدفوعات، واعرف رصيد كل واحد بخطوات حساب مكتوبة</span></a></li></ul>
-<h2>المحتوى</h2>
-<ul><li><a href="/jobs-daily/"><span class="n">رادار الوظائف</span><span class="d">تقرير يومي محدّث بالوظائف المتاحة في مصر (تصميم جرافيك، تسويق إلكتروني، سيو، تصميم مواقع، سائقين) وطلبات الفريلانسر العر</span></a></li><li><a href="/landing-pages/"><span class="n">صفحات البيع</span><span class="d">كل صفحات البيع في مكان واحد: منتجات رقمية جاهزة، وخدمات سيو وتطوير وبرمجة وهوية — عربي وإنجليزي.</span></a></li><li><a href="/qannas-aljadeed/"><span class="n">قناص الجديد</span><span class="d">رصد يومي لكل جديد يستحق الذكر: أدوات وتطبيقات، ألعاب، موسيقى، اكتشافات طبية، سيارات، عروض، وأسعار اليوم — بمحتوى عربي أص</span></a></li><li><a href="/yes999-coupons/"><span class="n">كود خصم YES999 لنون ونمشي</span><span class="d">كود خصم وكوبون خصم لنون ونمشي في السعودية والإمارات: كود YES999 مع شرح الاستخدام وحاسبة التوفير</span></a></li><li><a href="/animal-signals/"><span class="n">مختبر إشارات الحيوان</span><span class="d">متتبع بحثي لإشارات الحيوانات</span></a></li></ul>
-<h2>الكتب والاقتناص</h2>
-<ul><li><a href="/monthly-food-basket/"><span class="n">سلة أكل شهر كامل بـ ٥٠٠٠ جنيه</span><span class="d">سلة أكل جاهز أو شبه جاهز لمدة شهر بميزانية ٥٠٠٠ جنيه من نون مصر، مع جدول أسعار وتقييمات وخطة وجبات يومية.</span></a></li><li><a href="/carrefour-basket-d4m7/"><span class="n">سلة الأكل الشهرية من كارفور مصر – ٥٠٠٠ جنيه</span><span class="d">سلة طعام لمدة شهر بدون طبخ بميزانية ٥٠٠٠ جنيه، بأسعار حية من كارفور مصر.</span></a></li><li><a href="/qannas-dropservice/"><span class="n">قناص الدروب سيرفيس</span><span class="d">رادار خدمات مصغرة من خمسات وفيفرر</span></a></li><li><a href="/qannas-books/"><span class="n">قناص الكتب وال PDF</span><span class="d">فهرس يومي للكتب والـPDF المتاحة قانونياً</span></a></li><li><a href="/kanz-express/"><span class="n">كنز إكسبريس</span><span class="d">صفحة يومية تقتنص أفضل منتجات وعروض علي إكسبريس بمعايير بيع وربح صارمة: طلب مُثبت، هامش محسوب، سعر بيع مقترح، وفكرة فيديو</span></a></li></ul>
-<h2>السجلات</h2>
-<ul><li><a href="/github-map-k9w3m/"><span class="n">خريطة روابط جيت هب</span><span class="d">خريطة ذهنية وجدول لكل صفحات ومشاريع جيت هب، مقسّمة مجموعات مع بحث وفلتر وترتيب.</span></a></li><li><a href="/qatretasal-backlinks/"><span class="n">سجل الباكلينك اليومي</span><span class="d">قطرة عسل</span></a></li><li><a href="/crystal-requests-q8w3m/"><span class="n">سجل طلبات كريستال</span><span class="d"></span></a></li><li><a href="/masar-index-x7k2q/"><span class="n">صفحة محمية</span><span class="d"></span></a></li><li><a href="/channels-index/"><span class="n">فهرس قنوات المحتوى</span><span class="d"></span></a></li></ul>
+<p style="color:#6b6256;background:#fff5e5;border:1px solid #f0d3a0;border-radius:12px;padding:10px 14px;margin:0 0 12px">معاينة لصفحة nxeg.github.io: ستايل barq زي ما هو + سكربت البحث والشرائح والثيم + 32 كارت. النهائي على ريبو NxEG/nxeg.github.io مع index.css وindex.js.</p>
+<small class="sub">32 موقع عربي</small>
+<div class="search"><input id="q" type="search" placeholder="دوّر على موقع…" aria-label="ابحث"></div>
+<div class="chips" id="chips" role="group" aria-label="تصنيفات">
+<button class="chip" data-cat="" aria-pressed="true">الكل</button>
+<button class="chip" data-cat="محتوى وأخبار" aria-pressed="false">محتوى وأخبار</button>
+<button class="chip" data-cat="أدوات" aria-pressed="false">أدوات</button>
+<button class="chip" data-cat="كتب واقتناص" aria-pressed="false">كتب واقتناص</button>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid">
+<a class="app" href="/asafractions/" data-cat="أدوات" data-text="As A Fraction Convert any decimal to a fraction and see the steps"><span class="ico mono" aria-hidden="true">A</span><span class="meta"><b>As A Fraction</b><span class="d">Convert any decimal to a fraction and see the steps</span></span></a>
+<a class="app" href="/tafshan/" data-cat="أدوات" data-text="أوضة نجّي مكافح ملل: عجلة تختار لك نشاط حسب وقت اليوم"><span class="ico mono" aria-hidden="true">ن</span><span class="meta"><b>أوضة نجّي</b><span class="d">مكافح ملل: عجلة تختار لك نشاط حسب وقت اليوم</span></span></a>
+<a class="app" href="/biksel/" data-cat="أدوات" data-text="بكسل بكسل: محرر بكسل آرت عربي — ارسم إطار بإطار، طبقات، بالِت ألوان، وتصدير GIF وPNG"><img class="ico" src="/biksel/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>بكسل</b><span class="d">بكسل: محرر بكسل آرت عربي — ارسم إطار بإطار، طبقات، بالِت ألوان، وتصدير GIF وPNG</span></span></a>
+<a class="app" href="/bitaqa/" data-cat="أدوات" data-text="بِطاقة بطاقات مراجعة بجدول متباعد: ضيف بطاقة، راجع المستحق النهاردة، وقول صعبة أو كويسة أو سهلة"><img class="ico" src="/bitaqa/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>بِطاقة</b><span class="d">بطاقات مراجعة بجدول متباعد: ضيف بطاقة، راجع المستحق النهاردة، وقول صعبة أو كويسة أو سهلة</span></span></a>
+<a class="app" href="/taqee/" data-cat="أدوات" data-text="توقيع وقّع بإصبعك على الموبايل ونزّل التوقيع صورة PNG بخلفية بيضا أو شفافة، أو اطبعه"><img class="ico" src="/taqee/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>توقيع</b><span class="d">وقّع بإصبعك على الموبايل ونزّل التوقيع صورة PNG بخلفية بيضا أو شفافة، أو اطبعه</span></span></a>
+<a class="app" href="/taebia/" data-cat="أدوات" data-text="تَعبِئة سجّل تعبئات الوقود: عدّاد الكيلومترات واللترات والسعر، ويحسب لك تقدير الاستهلاك لتر/١٠٠ كم وإجمالي المصروف والصيانة الجا"><img class="ico" src="/taebia/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>تَعبِئة</b><span class="d">سجّل تعبئات الوقود: عدّاد الكيلومترات واللترات والسعر، ويحسب لك تقدير الاستهلاك لتر/١٠٠ كم وإجمالي المصروف والصيانة الجا</span></span></a>
+<a class="app" href="/jalsa/" data-cat="أدوات" data-text="جَلسة مؤقّت تركيز بجلسات وراحة: عدّ جلسات اليوم، سلسلة الأيام، وسجل أسبوعي"><img class="ico" src="/jalsa/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>جَلسة</b><span class="d">مؤقّت تركيز بجلسات وراحة: عدّ جلسات اليوم، سلسلة الأيام، وسجل أسبوعي</span></span></a>
+<a class="app" href="/riy/" data-cat="أدوات" data-text="رِيّ سجّل أكواب الماء اللي بتشربها كل يوم، وشوف هدفك وسلسلة أيامك وآخر ٧ أيام"><img class="ico" src="/riy/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>رِيّ</b><span class="d">سجّل أكواب الماء اللي بتشربها كل يوم، وشوف هدفك وسلسلة أيامك وآخر ٧ أيام</span></span></a>
+<a class="app" href="/sijil/" data-cat="أدوات" data-text="سِجِل سجل ضغط الدم والنبض يوميًا على جهازك: بلا حساب، بلا إعلانات، يعمل بدون إنترنت، وتصدير CSV وطباعة تقرير للطبيب."><img class="ico" src="/sijil/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>سِجِل</b><span class="d">سجل ضغط الدم والنبض يوميًا على جهازك: بلا حساب، بلا إعلانات، يعمل بدون إنترنت، وتصدير CSV وطباعة تقرير للطبيب.</span></span></a>
+<a class="app" href="/shahada/" data-cat="أدوات" data-text="شهادة شهادات تقدير جاهزة للطباعة، بدون حساب"><span class="ico mono" aria-hidden="true">ش</span><span class="meta"><b>شهادة</b><span class="d">شهادات تقدير جاهزة للطباعة، بدون حساب</span></span></a>
+<a class="app" href="/qarenly/" data-cat="أدوات" data-text="قارنلي مقارنة أسعار الموبايلات في مصر من ثلاثة متاجر، بأسعار حقيقية وتاريخ قراءة لكل سعر"><span class="ico mono" aria-hidden="true">ن</span><span class="meta"><b>قارنلي</b><span class="d">مقارنة أسعار الموبايلات في مصر من ثلاثة متاجر، بأسعار حقيقية وتاريخ قراءة لكل سعر</span></span></a>
+<a class="app" href="/mutajaddid/" data-cat="أدوات" data-text="مُتجدِّد سجّل اشتراكاتك واعرف تكلفتها الشهرية والسنوية، وإمتى بيتجدد كل واحد"><img class="ico" src="/mutajaddid/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مُتجدِّد</b><span class="d">سجّل اشتراكاتك واعرف تكلفتها الشهرية والسنوية، وإمتى بيتجدد كل واحد</span></span></a>
+<a class="app" href="/video-downloader/" data-cat="أدوات" data-text="مُحمِّل الفيديو تحميل فيديو من أي رابط بجودة تختارها"><span class="ico mono" aria-hidden="true">ف</span><span class="meta"><b>مُحمِّل الفيديو</b><span class="d">تحميل فيديو من أي رابط بجودة تختارها</span></span></a>
+<a class="app" href="/murattib/" data-cat="أدوات" data-text="مُرتِّب اكتب مهامك كل واحدة في سطر، وحطّ التاريخ اللي جنبها، والتطبيق يرتّبها على متأخر والنهاردة وبكرة والأسبوع، ويقولك ليه كل "><img class="ico" src="/murattib/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مُرتِّب</b><span class="d">اكتب مهامك كل واحدة في سطر، وحطّ التاريخ اللي جنبها، والتطبيق يرتّبها على متأخر والنهاردة وبكرة والأسبوع، ويقولك ليه كل </span></span></a>
+<a class="app" href="/moadalat/" data-cat="أدوات" data-text="مُعادَلات مُعادَلات: ولّد ورقة مسائل حساب جاهزة للطباعة مع ورقة إجابات، للبيت أو الفصل"><img class="ico" src="/moadalat/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مُعادَلات</b><span class="d">مُعادَلات: ولّد ورقة مسائل حساب جاهزة للطباعة مع ورقة إجابات، للبيت أو الفصل</span></span></a>
+<a class="app" href="/munaqqi/" data-cat="أدوات" data-text="مُنقّي النص أداة عربية لتنظيف النص: إزالة التطويل، ضغط المسافات، تصحيح المسافات قبل علامات الترقيم، وتحويل الأرقام الهندية إلى لاتين"><img class="ico" src="/munaqqi/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مُنقّي النص</b><span class="d">أداة عربية لتنظيف النص: إزالة التطويل، ضغط المسافات، تصحيح المسافات قبل علامات الترقيم، وتحويل الأرقام الهندية إلى لاتين</span></span></a>
+<a class="app" href="/midad/" data-cat="أدوات" data-text="مِداد اكتب ماركداون بالعربي وشوف المعاينة على طول، واحفظ ملف .md على جهازك"><img class="ico" src="/midad/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مِداد</b><span class="d">اكتب ماركداون بالعربي وشوف المعاينة على طول، واحفظ ملف .md على جهازك</span></span></a>
+<a class="app" href="/miftah/" data-cat="أدوات" data-text="مِفتاح مِفتاح: ولّد كلمات مرور عشوائية آمنة على جهازك، بلا إنترنت وبلا تخزين، وشوف قوتها بالبت."><img class="ico" src="/miftah/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>مِفتاح</b><span class="d">مِفتاح: ولّد كلمات مرور عشوائية آمنة على جهازك، بلا إنترنت وبلا تخزين، وشوف قوتها بالبت.</span></span></a>
+<a class="app" href="/nawba/" data-cat="أدوات" data-text="نَوبَة ولّد جدول مناوبات عادل بين فريقك في ثانية: اختار الأفراد والورديات والأيام، واطبعه أو نزّله"><img class="ico" src="/nawba/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>نَوبَة</b><span class="d">ولّد جدول مناوبات عادل بين فريقك في ثانية: اختار الأفراد والورديات والأيام، واطبعه أو نزّله</span></span></a>
+<a class="app" href="/yawmiya/" data-cat="أدوات" data-text="يَومِيّة سجّل أيام عمل فريقك والسلف والمدفوعات، واعرف رصيد كل واحد بخطوات حساب مكتوبة"><img class="ico" src="/yawmiya/icon.svg" alt="" width="40" height="40" loading="lazy"><span class="meta"><b>يَومِيّة</b><span class="d">سجّل أيام عمل فريقك والسلف والمدفوعات، واعرف رصيد كل واحد بخطوات حساب مكتوبة</span></span></a>
+<a class="app" href="/jobs-daily/" data-cat="محتوى وأخبار" data-text="رادار الوظائف تقرير يومي محدّث بالوظائف المتاحة في مصر (تصميم جرافيك، تسويق إلكتروني، سيو، تصميم مواقع، سائقين) وطلبات الفريلانسر العر"><span class="ico mono" aria-hidden="true">و</span><span class="meta"><b>رادار الوظائف</b><span class="d">تقرير يومي محدّث بالوظائف المتاحة في مصر (تصميم جرافيك، تسويق إلكتروني، سيو، تصميم مواقع، سائقين) وطلبات الفريلانسر العر</span></span></a>
+<a class="app" href="/SeoCraft/" data-cat="محتوى وأخبار" data-text="سيو كرافت خدمات SEO وتسويق إلكتروني"><span class="ico mono" aria-hidden="true">س</span><span class="meta"><b>سيو كرافت</b><span class="d">خدمات SEO وتسويق إلكتروني</span></span></a>
+<a class="app" href="/landing-pages/" data-cat="محتوى وأخبار" data-text="صفحات البيع كل صفحات البيع في مكان واحد: منتجات رقمية جاهزة، وخدمات سيو وتطوير وبرمجة وهوية — عربي وإنجليزي."><span class="ico mono" aria-hidden="true">ص</span><span class="meta"><b>صفحات البيع</b><span class="d">كل صفحات البيع في مكان واحد: منتجات رقمية جاهزة، وخدمات سيو وتطوير وبرمجة وهوية — عربي وإنجليزي.</span></span></a>
+<a class="app" href="/qannas-aljadeed/" data-cat="محتوى وأخبار" data-text="قناص الجديد رصد يومي لكل جديد يستحق الذكر: أدوات وتطبيقات، ألعاب، موسيقى، اكتشافات طبية، سيارات، عروض، وأسعار اليوم — بمحتوى عربي أص"><span class="ico mono" aria-hidden="true">ق</span><span class="meta"><b>قناص الجديد</b><span class="d">رصد يومي لكل جديد يستحق الذكر: أدوات وتطبيقات، ألعاب، موسيقى، اكتشافات طبية، سيارات، عروض، وأسعار اليوم — بمحتوى عربي أص</span></span></a>
+<a class="app" href="/yes999-coupons/" data-cat="محتوى وأخبار" data-text="كود خصم YES999 لنون ونمشي كود خصم وكوبون خصم لنون ونمشي في السعودية والإمارات: كود YES999 مع شرح الاستخدام وحاسبة التوفير"><span class="ico mono" aria-hidden="true">Y</span><span class="meta"><b>كود خصم YES999 لنون ونمشي</b><span class="d">كود خصم وكوبون خصم لنون ونمشي في السعودية والإمارات: كود YES999 مع شرح الاستخدام وحاسبة التوفير</span></span></a>
+<a class="app" href="/animal-signals/" data-cat="محتوى وأخبار" data-text="مختبر إشارات الحيوان متتبع بحثي لإشارات الحيوانات"><span class="ico mono" aria-hidden="true">ح</span><span class="meta"><b>مختبر إشارات الحيوان</b><span class="d">متتبع بحثي لإشارات الحيوانات</span></span></a>
+<a class="app" href="/Prayer-times/" data-cat="محتوى وأخبار" data-text="مواقيت الصلاة مواقيت الصلاة وأذان المدن"><span class="ico mono" aria-hidden="true">م</span><span class="meta"><b>مواقيت الصلاة</b><span class="d">مواقيت الصلاة وأذان المدن</span></span></a>
+<a class="app" href="/monthly-food-basket/" data-cat="كتب واقتناص" data-text="سلة أكل شهر كامل بـ ٥٠٠٠ جنيه سلة أكل جاهز أو شبه جاهز لمدة شهر بميزانية ٥٠٠٠ جنيه من نون مصر، مع جدول أسعار وتقييمات وخطة وجبات يومية."><span class="ico mono" aria-hidden="true">س</span><span class="meta"><b>سلة أكل شهر كامل بـ ٥٠٠٠ جنيه</b><span class="d">سلة أكل جاهز أو شبه جاهز لمدة شهر بميزانية ٥٠٠٠ جنيه من نون مصر، مع جدول أسعار وتقييمات وخطة وجبات يومية.</span></span></a>
+<a class="app" href="/carrefour-basket-d4m7/" data-cat="كتب واقتناص" data-text="سلة الأكل الشهرية من كارفور مصر – ٥٠٠٠ جنيه سلة طعام لمدة شهر بدون طبخ بميزانية ٥٠٠٠ جنيه، بأسعار حية من كارفور مصر."><span class="ico mono" aria-hidden="true">س</span><span class="meta"><b>سلة الأكل الشهرية من كارفور مصر – ٥٠٠٠ جنيه</b><span class="d">سلة طعام لمدة شهر بدون طبخ بميزانية ٥٠٠٠ جنيه، بأسعار حية من كارفور مصر.</span></span></a>
+<a class="app" href="/qannas-dropservice/" data-cat="كتب واقتناص" data-text="قناص الدروب سيرفيس رادار خدمات مصغرة من خمسات وفيفرر"><span class="ico mono" aria-hidden="true">د</span><span class="meta"><b>قناص الدروب سيرفيس</b><span class="d">رادار خدمات مصغرة من خمسات وفيفرر</span></span></a>
+<a class="app" href="/qannas-books/" data-cat="كتب واقتناص" data-text="قناص الكتب وال PDF فهرس يومي للكتب والـPDF المتاحة قانونياً"><span class="ico mono" aria-hidden="true">ك</span><span class="meta"><b>قناص الكتب وال PDF</b><span class="d">فهرس يومي للكتب والـPDF المتاحة قانونياً</span></span></a>
+<a class="app" href="/kanz-express/" data-cat="كتب واقتناص" data-text="كنز إكسبريس صفحة يومية تقتنص أفضل منتجات وعروض علي إكسبريس بمعايير بيع وربح صارمة: طلب مُثبت، هامش محسوب، سعر بيع مقترح، وفكرة فيديو"><span class="ico mono" aria-hidden="true">ك</span><span class="meta"><b>كنز إكسبريس</b><span class="d">صفحة يومية تقتنص أفضل منتجات وعروض علي إكسبريس بمعايير بيع وربح صارمة: طلب مُثبت، هامش محسوب، سعر بيع مقترح، وفكرة فيديو</span></span></a>
+</div>
+<footer><a class="cross" href="https://barqstudio-labs.github.io/">تطبيقات برق ستوديو &#8592;</a></footer>
 </main>
+<script>
+// nxeg index: search + chips + theme. 29 items, no dependencies.
+(function(){
+  var q=document.getElementById('q'), chips=document.getElementById('chips'),
+      grid=document.getElementById('grid'), count=document.getElementById('count'),
+      cards=[].slice.call(grid.querySelectorAll('.app')), cat='';
+  function apply(){
+    var term=(q.value||'').trim().toLowerCase(), shown=0;
+    cards.forEach(function(c){
+      var okCat=!cat||c.dataset.cat===cat;
+      var okTerm=!term||(c.dataset.text||'').toLowerCase().indexOf(term)>-1;
+      var show=okCat&&okTerm;
+      c.hidden=!show;                       // the CSS must carry .app[hidden]{display:none}
+      if(show) shown++;
+    });
+    count.textContent=shown+' من '+cards.length;
+    var none=grid.querySelector('.empty');
+    if(!shown){ if(!none){ none=document.createElement('p'); none.className='empty'; none.textContent='مفيش نتيجة للبحث ده.'; grid.appendChild(none);} }
+    else if(none){ none.remove(); }
+  }
+  q.addEventListener('input',apply);
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    [].forEach.call(chips.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',String(c===b));});
+    cat=b.dataset.cat||''; apply();
+  });
+  var tb=document.getElementById('themeBtn');
+  if(tb){
+    var root=document.documentElement;
+    var set=function(dark){ root.dataset.theme=dark?'dark':'light'; tb.setAttribute('aria-pressed',String(dark));
+      try{localStorage.setItem('nx-theme',dark?'dark':'light');}catch(e){} };
+    try{ var saved=localStorage.getItem('nx-theme'); if(saved) set(saved==='dark'); }catch(e){}
+    tb.addEventListener('click',function(){ set(root.dataset.theme!=='dark'); });
+  }
+  apply();
+})();
+
+</script>
 </body>
 </html>
